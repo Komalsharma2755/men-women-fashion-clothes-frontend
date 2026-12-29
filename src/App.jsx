@@ -12,6 +12,8 @@ import Sale from "./pages/Sale";
 import Profile from "./pages/Profile";
 import Orders from "./pages/Orders";
 import AddressBook from "./pages/AddressBook";
+import ProductDetails from "./pages/ProductDetails";
+import Wishlist from "./pages/Wishlist";
 
 
 function App() {
@@ -28,6 +30,10 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/addresses" element={<AddressBook />} />
+        <Route path="/wishlist" element={<Wishlist />} />
+
+
+        <Route path="/product/:id" element={<ProductDetails />} />
       </Routes>
     </BrowserRouter>
   );

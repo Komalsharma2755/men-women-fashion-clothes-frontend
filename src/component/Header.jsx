@@ -93,16 +93,21 @@ function Header() {
 
         </div>
 
+        
         {/* User Icons */}
-        <div className="flex items-center gap-4 md:gap-5">
+      <div className="flex items-center gap-4 md:gap-5">
 
-          <button className="hover:text-[#849078]">
-            <GrFavorite size={21} />
-          </button>
+        {/* Favourite Icon */}
+        <Link to="/wishlist" className="hover:text-[#849078]">
+          <GrFavorite size={21} />
+        </Link>
 
-          <button className="hover:text-[#849078]">
-            <AiOutlineShoppingCart size={27} />
-          </button>
+        {/* Cart Icon */}
+        <Link to="/cart" className="hover:text-[#849078]">
+          <AiOutlineShoppingCart size={27} />
+        </Link>
+      </div>
+
 
           {/* User Dropdown */}
           <div className="relative">
@@ -160,8 +165,6 @@ function Header() {
           </div>
 
         </div>
-
-      </div>
 
       {/* BOTTOM NAVBAR */}
       <div className="flex items-center bg-[#3B3935] text-white px-6 md:px-12">

@@ -4,8 +4,23 @@ import Footer from "../component/Footer";
 import ProductCard from "../component/ProductCard";
 import { products } from "../lib/products";
 import Categories from "./Categories";
+import { useState, useEffect } from "react";
+import { getProducts } from "../api/ProductApi";
+import { useNavigate } from "react-router-dom";
 
 function Home(){
+  const [products, setProducts] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    getProducts()
+      .then((res) => {
+        setProducts(res.data);
+        })
+        .catch((error) => {
+          console.log("Error fetching products:", error);
+        });
+  }, []);
     
   return (
     <div className="bg-[#F7F5F0] min-h-screen text-[#3B3935]">
@@ -90,14 +105,8 @@ function Home(){
       <ProductCard
         key={product.id}
         product={product}
-
-        onViewDetails={(selectedProduct) => {
-          alert("Selected: " + selectedProduct.name);
-        }}
-
-        onAddToCart={(selectedProduct) => {
-          alert(selectedProduct.name + " added to cart!");
-        }}
+        onViewDetails={(selectedProduct) => navigate(`/product/${selectedProduct.id}`)}
+        onAddToCart={(selectedProduct) => {alert(selectedProduct.name + " added to cart!");}}
 
       />
 
