@@ -77,7 +77,7 @@ function AddressBook() {
       if (profileId) {
 
         await axios.put(
-          `http://127.0.0.1:8000/api/userprofile/${profileId}/`,
+          `https://men-women-fashion-clothes.onrender.com/api/userprofile/${profileId}/`,
           data,
           {
             headers: {

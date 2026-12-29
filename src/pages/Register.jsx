@@ -22,7 +22,7 @@ const handleSubmit = async (e) => {
   }
 
   try {
-    const res = await axios.post("http://127.0.0.1:8000/register/",{
+    const res = await axios.post("https://men-women-fashion-clothes.onrender.com/register/",{
         fullName: fullName,
         email: email.trim(),
         mobile: mobile,
