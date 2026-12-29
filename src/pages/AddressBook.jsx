@@ -22,7 +22,7 @@ function AddressBook() {
       try {
 
         const res = await axios.get(
-          "http://127.0.0.1:8000/api/userprofile/",
+          "https://men-women-fashion-clothes.onrender.com/api/userprofile/",
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -89,7 +89,7 @@ function AddressBook() {
       } else {
 
         const res = await axios.post(
-          "http://127.0.0.1:8000/api/userprofile/",
+          "https://men-women-fashion-clothes.onrender.com/api/userprofile/",
           data,
           {
             headers: {
