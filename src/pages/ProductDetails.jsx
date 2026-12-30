@@ -171,9 +171,46 @@ function ProductDetails() {
             </div>
 
 
-            <button className="w-full bg-[#849078] text-white py-3 mb-4">
-              Add to Cart
-            </button>
+            
+        <button
+          onClick={() => {
+            if (!selectedSize) {
+              alert("Please select a size first!");
+              return;
+            }
+
+            let cart = JSON.parse(
+              localStorage.getItem("cart")
+            ) || [];
+
+            const existingItem = cart.find(
+              (item) =>
+                item.id === product.id &&
+                item.selectedSize === selectedSize
+            );
+
+            if (existingItem) {
+              existingItem.quantity += quantity;
+            } else {
+              cart.push({
+                ...product,
+                selectedSize: selectedSize,
+                quantity: quantity,
+              });
+            }
+
+            localStorage.setItem(
+              "cart",
+              JSON.stringify(cart)
+            );
+
+            alert("Product added to cart!");
+          }}
+          className="w-full bg-[#849078] text-white py-3 mb-4"
+        >
+          Add to Cart
+        </button>
+
 
             <button className="w-full border border-[#849078] py-3">
               Order Now

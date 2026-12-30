@@ -35,7 +35,7 @@ function Header() {
     <header className="sticky top-0 z-50 w-full">
 
       {/* TOP HEADER */}
-      <div className="flex flex-wrap justify-between items-center gap-4 px-6 md:px-12 py-4 bg-[#F7F5F0]">
+      <div className="flex flex-wrap justify-between items-center gap-3 px-4 sm:px-6 md:px-12 py-3 md:py-4 bg-[#F7F5F0]">
 
         {/* Logo */}
         <Link to="/" className="text-2xl font-bold tracking-[4px] text-[#3B3935]">
@@ -43,7 +43,7 @@ function Header() {
         </Link>
 
         {/* Search Section */}
-        <div className="flex items-center flex-1 max-w-2xl border border-[#D5DCCB] rounded-md bg-white">
+        <div className="flex items-center w-full order-last md:order-0 md:flex-1 md:max-w-2xl border border-[#D5DCCB] rounded-md bg-white">
 
           {/* All Categories Dropdown */}
           <div className="relative">
@@ -167,7 +167,7 @@ function Header() {
         </div>
 
       {/* BOTTOM NAVBAR */}
-      <div className="flex items-center bg-[#3B3935] text-white px-6 md:px-12">
+      <div className="flex items-center bg-[#3B3935] text-white px-3 sm:px-6 md:px-12">
 
         {/* ALL BUTTON */}
       <button

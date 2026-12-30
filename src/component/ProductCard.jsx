@@ -1,8 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useEffect} from "react";
 
 function ProductCard({ product, onViewDetails, onAddToCart }) {
 
   const [favorite, setFavorite] = useState(false);
+  useEffect(() => {
+  const wishlist = JSON.parse(
+    localStorage.getItem("wishlist")
+  ) || [];
+
+  setFavorite(
+    wishlist.some((item) => item.id === product.id)
+  );
+}, [product.id]);
 
   return (
 
@@ -28,12 +37,33 @@ function ProductCard({ product, onViewDetails, onAddToCart }) {
 
         {/* Favourite Icon */}
 
-        <button
-          onClick={() => setFavorite(!favorite)}
-          className="absolute top-3 right-3 text-2xl"
-        >
-          {favorite ? "♥" : "♡"}
-        </button>
+        
+      <button
+        onClick={() => {
+          let wishlist = JSON.parse(
+            localStorage.getItem("wishlist")
+          ) || [];
+
+          if (favorite) {
+            wishlist = wishlist.filter(
+              (item) => item.id !== product.id
+            );
+            setFavorite(false);
+          } else {
+            wishlist.push(product);
+            setFavorite(true);
+          }
+
+          localStorage.setItem(
+            "wishlist",
+            JSON.stringify(wishlist)
+          );
+        }}
+        className="absolute top-3 right-3 text-2xl"
+      >
+        {favorite ? "♥" : "♡"}
+      </button>
+
 
         {/* View Details Button */}
 

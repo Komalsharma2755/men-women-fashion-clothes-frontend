@@ -14,7 +14,7 @@ import Orders from "./pages/Orders";
 import AddressBook from "./pages/AddressBook";
 import ProductDetails from "./pages/ProductDetails";
 import Wishlist from "./pages/Wishlist";
-
+import Cart from "./pages/Cart";
 
 function App() {
   return (
@@ -31,7 +31,7 @@ function App() {
         <Route path="/orders" element={<Orders />} />
         <Route path="/addresses" element={<AddressBook />} />
         <Route path="/wishlist" element={<Wishlist />} />
-
+        <Route path="/cart" element={<Cart />} />
 
         <Route path="/product/:id" element={<ProductDetails />} />
       </Routes>
